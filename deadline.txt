@@ -1,0 +1,20 @@
+Subject: ABC - Complete Enrollment Process
+Dear Student,
+
+We hope you are doing well.
+
+We would like to inform you that your enrollment inquiry has been pending for a considerable period. As the upcoming batch has a limited number of seats available, we request that you complete your registration process by {time} {day} if you wish to secure your admission on the discounted fee structure.
+
+Please note that after the deadline, any unconfirmed seat will be allocated to the next eligible candidate on the waiting list.
+
+If you are planning to enroll, kindly proceed with the registration at the earliest to avoid missing this opportunity.
+
+Your assigned counsellor details are as follows:
+Counsellor Name: {name}
+Contact Number: {number}
+
+Should you require any assistance with the registration process, please feel free to contact your counsellor. We request you to revert to your counsellor at the earliest as the registration window closes {day} at {time}.
+
+We look forward to your confirmation.
+
+Regards,
