@@ -6,8 +6,17 @@ from pathlib import Path
 from urllib.parse import quote
 from playwright.sync_api import sync_playwright
 
-TEST_MODE = True       # True = preview only: fills the mail but does NOT click Send
+TEST_MODE = False       # True = preview only: fills the mail but does NOT click Send
 ADD_SIGNATURE = True   # True = adds the signature below to every mail
+
+# --- Mailbox / browser settings -------------------------------------------
+MAILBOX_TYPE = "personal"      # "work" = Microsoft 365 (outlook.office.com), "personal" = outlook.com / hotmail
+BROWSER_CHANNEL = "chrome"     # None = bundled Chromium; "chrome" = your installed Google Chrome (often logs in more smoothly)
+OUTLOOK_URLS = {
+    # type: (inbox page, compose link)
+    "work": ("https://outlook.office.com/mail/", "https://outlook.office.com/mail/deeplink/compose"),
+    "personal": ("https://outlook.live.com/mail/", "https://outlook.live.com/mail/0/deeplink/compose"),
+}
 
 LOGO_URL = ""          # Optional: paste a direct web link to the logo here
 LOGO_WIDTH = 180       # logo width in pixels; change to make it bigger/smaller
@@ -154,7 +163,7 @@ def attach_file(page, attachment):
 
 
 def compose(page, to, subject, body, attachment=None):
-    url = ("https://outlook.office.com/mail/deeplink/compose?to="
+    url = (OUTLOOK_URLS[MAILBOX_TYPE][1] + "?to="
            + quote(to) + "&subject=" + quote(subject))
     try:
         page.goto(url, wait_until="commit")
@@ -280,10 +289,13 @@ def process(page, which):
 
 def main():
     with sync_playwright() as p:
+        launch_args = {"headless": False}
+        if BROWSER_CHANNEL:
+            launch_args["channel"] = BROWSER_CHANNEL
         ctx = p.chromium.launch_persistent_context(
-            str(BASE / "browser_profile"), headless=False)
+            str(BASE / "browser_profile"), **launch_args)
         page = ctx.new_page()
-        page.goto("https://outlook.office.com/mail/")
+        page.goto(OUTLOOK_URLS[MAILBOX_TYPE][0])
         input("Log in with the sender mailbox. When the inbox is visible, press Enter here... ")
 
         which = input("Which mails? 1 = Deadline, 2 = Authentication, 3 = Both: ").strip()
